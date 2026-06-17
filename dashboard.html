@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - Movie Mood Analyzer</title>
+    <!-- Relative stylesheet path (Works with Live Server & Flask) -->
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="brand">
+                <span>MovieVibe</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link active">Analytics Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Data Analytics Dashboard</h1>
+            <p>Real-time analytics and statistics computed directly from SQLite recommendation logs and movie catalog datasets.</p>
+        </section>
+
+        <!-- KPI Metrics Grid -->
+        <section class="dashboard-grid">
+            <div class="stat-card">
+                <span class="stat-label">Total Queries</span>
+                <span class="stat-value" id="total-recs">Loading...</span>
+                <span class="stat-desc">Total recommendations logged in DB</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Top Mood Vibe</span>
+                <span class="stat-value" id="popular-mood" style="color: #10b981;">Loading...</span>
+                <span class="stat-desc">Most frequently selected mood</span>
+            </div>
+            <div class="stat-card" style="grid-column: span 1;">
+                <span class="stat-label">Top Movie Suggested</span>
+                <span class="stat-value" id="top-movie" style="font-size: 1.15rem; color: #ec4899; word-break: break-word; line-height: 1.4; font-weight: 700; margin-top: 8px;">
+                    Loading...
+                </span>
+                <span class="stat-desc">Most recommended movie title</span>
+            </div>
+        </section>
+
+        <!-- Matplotlib Charts Section -->
+        <section id="charts-section" style="margin-bottom: 24px;">
+            <h2 style="font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 20px; color: var(--text-primary);">
+                Data Visualizations
+            </h2>
+            
+            <!-- Charts Grid (Hidden by default, shown if data exists) -->
+            <div class="charts-grid" id="charts-container" style="display: none;">
+                <!-- Chart 1: Moods -->
+                <div class="chart-card">
+                    <h3>Mood Selection Frequencies</h3>
+                    <img id="mood-chart-img" src="" alt="Mood Chart" class="chart-img">
+                </div>
+                <!-- Chart 2: Genres -->
+                <div class="chart-card">
+                    <h3>Recommended Movie Genres</h3>
+                    <img id="genre-chart-img" src="" alt="Genre Chart" class="chart-img">
+                </div>
+                <!-- Chart 3: Database Ratings -->
+                <div class="chart-card" style="grid-column: span 1;">
+                    <h3>Catalog Rating Distribution</h3>
+                    <img id="rating-chart-img" src="" alt="Ratings Distribution" class="chart-img">
+                </div>
+            </div>
+
+            <!-- Fallback if no logs present yet (Hidden by default) -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <p class="empty-title">Visualizations will appear once recommendations are logged. Go to the Home tab and select a mood!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Movie Mood Analyzer. Built with Flask, Pandas, SQLite, and Matplotlib.</p>
+        </div>
+    </footer>
+
+    <!-- Relative dashboard script (Works with Live Server & Flask) -->
+    <script src="static/js/dashboard.js"></script>
+</body>
+</html>

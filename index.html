@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Mood Analyzer</title>
+    <!-- Relative stylesheet path (Works with Live Server & Flask) -->
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="brand">
+                <span>MovieVibe</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="dashboard.html" class="nav-link">Analytics Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>How are you feeling today?</h1>
+            <p>Tell us your current mood, and our smart recommendation engine will clean, analyze, and query the local SQLite database to find the perfect cinematic matches for your vibe.</p>
+        </section>
+
+        <!-- Mood Selection Container -->
+        <section class="mood-container">
+            <h2 class="mood-title">Select Your Current Vibe</h2>
+            <div class="mood-grid">
+                <button class="mood-btn" data-mood="happy">
+                    <span>Happy</span>
+                </button>
+                <button class="mood-btn" data-mood="sad">
+                    <span>Sad</span>
+                </button>
+                <button class="mood-btn" data-mood="excited">
+                    <span>Excited</span>
+                </button>
+                <button class="mood-btn" data-mood="romantic">
+                    <span>Romantic</span>
+                </button>
+                <button class="mood-btn" data-mood="scared">
+                    <span>Scared</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-container">
+            <div class="results-header" id="results-header">
+                <h2 class="results-label" id="results-label">Perfect matches for your mood</h2>
+            </div>
+
+            <!-- Loader Spinner State -->
+            <div class="loader" id="loader">
+                <div class="spinner"></div>
+                <p style="color: var(--text-secondary); font-weight: 500;">Analyzing SQLite records and generating recommendations...</p>
+            </div>
+
+            <!-- Movies Insertion Grid -->
+            <div class="movie-grid" id="movie-grid">
+                <!-- Initial Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <p class="empty-title">Select a mood above to discover personalized movie recommendations!</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Movie Mood Analyzer. Built with Flask, Pandas, SQLite, and Matplotlib.</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Data processed and loaded via Pandas DataFrame into SQLite DB.</p>
+        </div>
+    </footer>
+
+    <!-- Relative script path (Works with Live Server & Flask) -->
+    <script src="static/js/main.js"></script>
+</body>
+</html>
